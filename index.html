@@ -7,43 +7,44 @@
 <meta name="claude:search" content="The Ashlary website: a research-stage bookkeeping reconciliation and cleanup service being built for small accounting firms. Visitors read how the planned service works, the approach to security, a sample report built from made-up data, who the founder is, and how to join the pilot waitlist. Bright white and orange design with frosted glass panels, a drawing of cut stone blocks and a tie-out readout that counts to zero.">
 <meta name="description" content="Ashlary is building reconciliation and cleanup support for small accounting firms: every month tied to the statement to the cent, every job reviewed by a person. Research stage. Join the pilot waitlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
 <style>
 /* BRAND: white ground, one orange, frosted glass. Tokens live here so they can be swapped in one place. */
 :root{color-scheme:light;
- --bg:#ffffff;--bg2:#fbf8f4;--ink:#14110f;--mute:#5f5a55;--line:rgba(20,17,15,.10);
- --orange:#ff6a00;--orange-d:#c2410c;--orange-soft:#fff1e6;
- --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.9);--blur:22px;--r:22px;
- --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 60px -28px rgba(120,60,10,.28),0 2px 6px rgba(20,17,15,.04);
- --s1:#f3efe9;--s2:#e6dfd6;--s3:#fbf9f6}
+ --bg:#fbfaf8;--bg2:#fff5ec;--ink:#1a1a1c;--mute:#5f5f66;--line:rgba(26,26,28,.09);
+ --orange:#ea580c;--orange-v:#ff6a13;--orange-d:#b4440a;--orange-soft:#fff5ec;
+ --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.9);--blur:26px;--r:22px;
+ --shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(26,26,28,.04),0 18px 44px -22px rgba(180,68,10,.28);
+ --s1:#e9e9ee;--s2:#cfcfd6;--s3:#fbfaf8;
+ --font:'Geist','Segoe UI Variable Display','SF Pro Display',-apple-system,'Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
 body::before,body::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
 body::before{width:min(720px,90vw);height:min(720px,90vw);right:-18vw;top:-160px;background:radial-gradient(circle,rgba(255,122,20,.38),rgba(255,170,90,.12) 55%,transparent 70%)}
 body::after{width:min(560px,80vw);height:min(560px,80vw);left:-20vw;top:780px;background:radial-gradient(circle,rgba(255,150,60,.22),transparent 68%)}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
-.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(var(--blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.4)}
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(var(--blur)) saturate(1.7);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.7)}
 .bar{position:sticky;top:12px;z-index:5;margin:12px 0 0}
 .bar .in{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px;padding:0 10px 0 20px;border-radius:999px;position:relative}
-.mark{display:flex;align-items:center;gap:10px;font:700 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font:600 20px/1 var(--font);letter-spacing:-.02em;text-decoration:none}
 .mark svg{width:22px;height:22px}
 nav{display:flex;gap:24px;flex-wrap:wrap}
 nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0}
 nav a:hover,nav.main a[aria-current=page]{color:var(--ink)}
 nav.main a[aria-current=page]{box-shadow:0 2px 0 var(--orange)}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px "Inter Tight",sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px var(--font);text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background .15s,color .15s,transform .15s}
 .cta:hover{background:var(--orange);color:#1a0d02;transform:translateY(-1px)}
 .cta.ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line)}
 .cta.ghost:hover{border-color:var(--orange);color:var(--orange-d);background:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid var(--orange-d);outline-offset:3px}
-.menu{display:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;height:42px;padding:0 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+.menu{display:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;height:42px;padding:0 16px;font:500 14px var(--font);cursor:pointer}
 .view{display:none}.view.on{display:block}
 .hero{padding:clamp(48px,7vw,104px) 0 0}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--orange-d);background:var(--orange-soft);border-radius:999px;padding:6px 14px;margin-bottom:26px;font-weight:500}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,0,.2)}
-h1{font:600 clamp(42px,7.2vw,96px)/.96 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0 0 24px;max-width:12ch;text-wrap:balance}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(234,88,12,.2)}
+h1{font:600 clamp(42px,7.2vw,96px)/.96 var(--font);letter-spacing:-.04em;margin:0 0 24px;max-width:12ch;text-wrap:balance}
 h1 span{color:var(--orange)}
 h1.sm{font-size:clamp(36px,5.2vw,68px);max-width:16ch}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:38em;margin:0 0 30px}
@@ -53,26 +54,26 @@ h1.sm{font-size:clamp(36px,5.2vw,68px);max-width:16ch}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .read{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px;font-variant-numeric:tabular-nums}
 .k{font-size:13px;color:var(--mute);margin-bottom:2px}
-.v{font:600 clamp(26px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.v{font:600 clamp(26px,3vw,38px)/1 var(--font);letter-spacing:-.02em}
 .diff .v{color:var(--orange-d)}
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
 section{padding:clamp(48px,6.5vw,96px) 0}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px)}
-h2{font:600 clamp(28px,3.6vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h3{font:600 20px/1.25 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+h2{font:600 clamp(28px,3.6vw,46px)/1.05 var(--font);letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font:600 20px/1.25 var(--font);letter-spacing:-.015em;margin:0 0 8px}
 .prose p,.prose li{max-width:40em}.prose p{margin:0 0 16px}.dim{color:var(--mute)}.small{font-size:15px}
 .prose ul{padding-left:20px;margin:0 0 16px}.prose li{margin-bottom:8px}
 .tag{font-size:14px;color:var(--mute);margin:12px 0 0}
 .rows{margin-top:28px;display:grid;gap:12px}
 .row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:24px 26px;align-items:baseline;border-radius:18px}
-.row .n{font:600 15px "Inter Tight",sans-serif;color:var(--orange-d);font-variant-numeric:tabular-nums}
+.row .n{font:600 15px var(--font);color:var(--orange-d);font-variant-numeric:tabular-nums}
 .row h3{margin:0}.row p{margin:0;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cell{padding:clamp(20px,2.4vw,30px)}
 .cell p{margin:0;color:var(--mute);font-size:16px}
-.cell .big{font:600 clamp(30px,3.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
-.cell .big small{font:500 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.cell .big{font:600 clamp(30px,3.4vw,44px)/1 var(--font);letter-spacing:-.03em;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.cell .big small{font:500 15px var(--font);color:var(--mute);letter-spacing:0}
 .state{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:12px}
 .state.now{background:#e9f7ef;color:#17663a}.state.plan{background:var(--orange-soft);color:var(--orange-d)}
 .tw{overflow-x:auto;margin-top:16px;border-radius:18px}
@@ -84,14 +85,87 @@ td.wrapc{white-space:normal;min-width:260px}
 .ok{color:#17663a;font-weight:600}
 .label{display:inline-block;background:var(--orange-soft);color:var(--orange-d);font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:999px;margin-bottom:18px}
 .founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start}
-.portrait{aspect-ratio:4/5;max-width:300px;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.portrait{aspect-ratio:4/5;max-width:300px;padding:8px;overflow:hidden}.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px}
 .band .in{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,52px);background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,236,220,.75))}
-.mail{font:600 clamp(22px,3.2vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--orange-d);text-decoration:none;overflow-wrap:anywhere}
+.mail{font:600 clamp(22px,3.2vw,40px)/1.1 var(--font);letter-spacing:-.02em;color:var(--orange-d);text-decoration:none;overflow-wrap:anywhere}
 .mail:hover{color:var(--orange)}
 footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);font-size:14px;margin-top:24px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
+
+/* depth */
+.glass{position:relative}
+.glass.edge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,160,90,.55) 45%,rgba(255,255,255,.2) 70%,rgba(234,88,12,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:720px;z-index:-1;background-image:linear-gradient(rgba(26,26,28,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,26,28,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vw,30px) scale(1.08)}}
+body::before{animation:drift 18s ease-in-out infinite}
+/* graph */
+.gstage{margin-top:clamp(32px,4.5vw,56px);position:relative;overflow:hidden;border-radius:28px}
+.gstage canvas{display:block;width:100%;height:clamp(360px,46vw,580px);touch-action:pan-y;cursor:default}
+.ghead{position:absolute;left:22px;top:18px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);pointer-events:none}
+.ghead span{display:inline-flex;align-items:center;gap:7px}
+.ghead i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.gread{position:absolute;right:18px;bottom:18px;width:min(300px,calc(100% - 36px));padding:20px 22px;border-radius:20px;font-variant-numeric:tabular-nums;display:grid;gap:14px}
+.gread .v{font-size:clamp(22px,2.4vw,30px)}
+.gread .v.zero{color:#17663a}
+.gbar{height:6px;border-radius:3px;background:rgba(26,26,28,.08);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb27a,var(--orange));border-radius:3px;transition:width .2s linear}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--mute)}
+.replay{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 12.5px var(--font);color:var(--ink);cursor:pointer}
+.replay:hover{border-color:var(--orange);color:var(--orange-d)}
+.gtip{position:absolute;z-index:3;pointer-events:none;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.35;background:rgba(26,26,28,.92);color:#fff;transform:translate(-50%,-120%);white-space:nowrap;opacity:0;transition:opacity .12s;font-variant-numeric:tabular-nums}
+.gtip b{color:#ffb27a;font-weight:600}
+.gtip.on{opacity:1}
+/* flow diagram */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:34px;position:relative}
+.fstep{position:relative;padding:0 10px;text-align:center}
+.fnode{width:74px;height:74px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;position:relative;z-index:1}
+.fnode svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fstep.hot .fnode{background:linear-gradient(140deg,#ff6a13,var(--orange));border-color:rgba(255,255,255,.6);box-shadow:0 18px 40px -14px rgba(234,88,12,.7)}
+.fstep.hot .fnode svg{stroke:#1a0d02}
+.fstep h3{font-size:17px;margin:0 0 4px}.fstep p{margin:0;font-size:14px;color:var(--mute)}
+.fstep:not(:last-child)::after{content:"";position:absolute;top:36px;left:calc(50% + 46px);width:calc(100% - 92px);height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 16px);background-size:16px 2px;animation:dash 1s linear infinite;opacity:.75}
+@keyframes dash{to{background-position:16px 0}}
+@keyframes dashv{to{background-position:0 16px}}
+/* data map */
+.map{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) minmax(0,.9fr);gap:14px;margin-top:26px;align-items:stretch}
+.zone{padding:22px;border-radius:24px;display:flex;flex-direction:column;gap:10px}
+.zone h3{margin:0 0 4px}.zone .zs{font-size:13px;color:var(--mute);margin:-4px 0 6px}
+.zone.core{background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,238,224,.7))}
+.chipn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:14.5px}
+.chipn i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.chipn.o i{background:var(--orange)}.chipn.g i{background:#17663a}
+.chipn small{color:var(--mute);font-size:12.5px;display:block}
+.pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arrow{font-size:12.5px;color:var(--orange-d);font-weight:600;display:flex;align-items:center;gap:8px;margin:2px 0}
+.arrow::before{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 12px);background-size:12px 2px;animation:dash 1s linear infinite}
+.arrow.back::before{animation-direction:reverse}
+/* sample chart */
+.sbar{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:18px 0 10px;gap:3px}
+.sbar i{display:block;height:100%;border-radius:6px}
+.sleg{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.sleg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sleg span{display:inline-flex;align-items:center;gap:8px}.sleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.mcard{padding:18px 20px;border-radius:18px}
+.mcard .mrow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.mbars{display:flex;align-items:flex-end;gap:8px;height:64px;margin-top:10px}
+.mbars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--s2)}
+.mbars i.o{background:linear-gradient(180deg,#ff9a4d,var(--orange))}
+.wallbox{height:clamp(220px,28vw,340px);position:relative;overflow:hidden;border-radius:28px;margin-top:26px}
+.wallbox svg{position:absolute;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){body::before,.fstep::after,.arrow::before{animation:none!important}}
 @media(max-width:900px){
+ .gread{position:static;width:auto;margin:0 14px 14px;}
+ .gstage canvas{height:320px}
+ .ghead{left:16px;top:14px;gap:10px;font-size:12px}
+ .flow{grid-template-columns:1fr;gap:26px}
+ .fstep{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;text-align:left;padding:0;align-items:center}
+ .fnode{margin:0}
+ .fstep:not(:last-child)::after{top:76px;left:36px;width:2px;height:24px;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,transparent 8px 16px);background-size:2px 16px;animation-name:dashv}
+ .map{grid-template-columns:1fr}.months{grid-template-columns:1fr}
+
  nav.main{display:none;position:absolute;left:0;right:0;top:70px;padding:16px 22px;flex-direction:column;gap:6px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
  nav.main.open{display:flex}.menu{display:inline-block}.bar .cta{display:none}
  .stage{grid-template-columns:1fr}.fig{border-right:0;border-bottom:1px solid var(--line)}
@@ -118,13 +192,14 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
   <h1>Books that fit. <span>To the cent.</span></h1>
   <p class="lede">Ashlary is building reconciliation and cleanup support for small accounting firms. Software does the first pass, code proves every month against the statement, and a person reviews every job before your accountant signs off.</p>
   <div class="btns"><a class="cta" href="#contact">Join the pilot waitlist</a><a class="cta ghost" href="#sample">See a sample report</a></div>
-  <div class="stage glass">
-   <div class="fig" aria-label="Illustration: a wall of precisely cut stone blocks, one lifted and highlighted in orange."><svg id="wall" role="img"></svg></div>
-   <div class="read" aria-live="polite">
-    <div><div class="k">Bank statement, closing</div><div class="v" id="b">$48,213.07</div></div>
-    <div><div class="k">Ledger, reconciled</div><div class="v" id="l">$0.00</div></div>
-    <div class="diff"><div class="k">Difference</div><div class="v" id="d">$48,213.07</div></div>
-    <div class="note">Illustration with made-up figures. A month only passes when the difference is exactly zero.</div>
+  <div class="gstage glass edge" id="gstage">
+   <canvas id="graph" aria-label="Animated illustration: dots for bank statement lines and ledger entries drift together and link up in orange as they are matched, until the difference reaches zero."></canvas>
+   <div class="ghead"><span><i style="background:var(--ink)"></i>Statement lines</span><span><i style="background:#cfcfd6"></i>Ledger entries</span><span><i style="background:var(--orange)"></i>Matched</span><span><i style="background:#fff;box-shadow:0 0 0 2px var(--orange)"></i>Question for the client</span></div>
+   <div class="gtip" id="gtip"></div>
+   <div class="gread glass" aria-live="polite">
+    <div><div class="k">Matched</div><div class="v" id="gm">0 of 0</div><div class="gbar" style="margin-top:8px"><i id="gp"></i></div></div>
+    <div><div class="k">Difference still to explain</div><div class="v" id="gd">$0.00</div></div>
+    <div class="gfoot"><span>Illustration, made-up figures</span><button class="replay" id="replay" type="button">Replay</button></div>
    </div>
   </div>
  </div></div>
@@ -160,7 +235,7 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
   <p class="dim small" style="margin-top:18px">Where we are today: the reconciliation engine is built and tested on made-up books only. No client work has been done yet.</p>
  </div></section>
 
- <section><div class="wrap"><div class="band"><div class="in glass">
+ <section><div class="wrap"><div class="band"><div class="in glass edge">
   <div class="prose"><h2>Run a small firm? We would value your view.</h2><p class="dim" style="margin-top:14px">Twenty minutes on how cleanup goes at your firm, and a place on the pilot waitlist if you want one.</p></div>
   <a class="cta" href="#contact">Get in touch</a>
  </div></div></div></section>
@@ -172,7 +247,14 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
   <span class="label">Planned, and being shaped by conversations with firms</span>
   <h1 class="sm">How it works</h1>
   <p class="lede">Software produces, code verifies, a person signs off. Then your accountant reviews it like any other staff work.</p>
-  <div class="rows">
+  <div class="flow" aria-label="Diagram: files come in, software matches, code proves the totals, a person reviews, and the package goes back.">
+   <div class="fstep"><div class="fnode glass"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><div><h3>Files in</h3><p>Statements and ledger, by secure link</p></div></div>
+   <div class="fstep"><div class="fnode glass"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8.2 7h7.6M8.2 17h7.6"/></svg></div><div><h3>Match</h3><p>Software pairs ledger to statement</p></div></div>
+   <div class="fstep hot"><div class="fnode glass"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></div><div><h3>Prove</h3><p>Code ties every month to the cent</p></div></div>
+   <div class="fstep"><div class="fnode glass"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><div><h3>Review</h3><p>A person checks every job</p></div></div>
+   <div class="fstep"><div class="fnode glass"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div><div><h3>Package out</h3><p>Your accountant signs off</p></div></div>
+  </div>
+  <div class="rows" style="margin-top:44px">
    <div class="row glass"><span class="n">01</span><h3>We agree the job</h3><p>Which client, which accounts, which months. A short agreement with the security terms the Safeguards Rule expects you to have with a provider.</p></div>
    <div class="row glass"><span class="n">02</span><h3>You send the files</h3><p>Statements, the ledger export and your chart of accounts, through a secure upload link made for your firm. Never by email attachment.</p></div>
    <div class="row glass"><span class="n">03</span><h3>Software matches</h3><p>The engine normalizes the data, removes duplicates and matches ledger to statement. AI suggests categories. Account numbers and other identifiers are masked before any AI step.</p></div>
@@ -203,6 +285,36 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
    <div class="cell glass"><span class="state now">In place</span><h3>Two-step sign-in everywhere</h3><p>Every account the business uses requires a second step to sign in.</p></div>
    <div class="cell glass"><span class="state now">In place</span><h3>Encrypted work device</h3><p>The device used for the work is encrypted, locks itself when idle, and runs current anti-malware, firewall and updates.</p></div>
    <div class="cell glass"><span class="state now">In place</span><h3>A written security plan, in draft</h3><p>Organized around the nine elements of the FTC Safeguards Rule. It will be reviewed by a lawyer before it is relied on.</p></div>
+  </div>
+
+  <h2 style="margin-top:52px">Where the data would go</h2>
+  <p class="tag">The planned design. Nothing here is running on real files yet.</p>
+  <div class="map" aria-label="Diagram of the planned data flow between your firm, the Ashlary workspace and the AI service.">
+   <div class="zone glass">
+    <h3>Your firm</h3><p class="zs">You keep the client</p>
+    <div class="chipn"><i></i><div>Statements and ledger<small>sent by an encrypted link</small></div></div>
+    <div class="arrow">files in</div>
+    <div class="chipn g"><i></i><div>Finished package<small>back by an encrypted link</small></div></div>
+    <div class="arrow back">package back</div>
+   </div>
+   <div class="zone glass edge core">
+    <h3>Ashlary workspace</h3><p class="zs">United States · encrypted device · two-step sign-in</p>
+    <div class="pipe">
+     <div class="chipn"><i></i><div>Read and normalize<small>code, on our device</small></div></div>
+     <div class="chipn"><i></i><div>Match to the statement<small>code, on our device</small></div></div>
+     <div class="chipn o"><i></i><div>Tie out to the cent<small>arithmetic, not AI</small></div></div>
+     <div class="chipn"><i></i><div>Mask identifiers<small>before anything leaves</small></div></div>
+     <div class="chipn g"><i></i><div>Person reviews<small>every job</small></div></div>
+     <div class="chipn"><i></i><div>Log and delete on schedule<small>audit trail kept</small></div></div>
+    </div>
+   </div>
+   <div class="zone glass">
+    <h3>AI service</h3><p class="zs">Commercial terms · no training on your data</p>
+    <div class="arrow">masked rows out</div>
+    <div class="chipn"><i></i><div>Sees dates, amounts, descriptions<small>account numbers and identifiers masked</small></div></div>
+    <div class="arrow back">suggested categories back</div>
+    <div class="chipn o"><i></i><div>Suggests a category<small>never decides whether books tie</small></div></div>
+   </div>
   </div>
 
   <h2 style="margin-top:52px">Before any client file</h2>
@@ -237,7 +349,15 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
    <tr><td>March</td><td class="r">11,536.56</td><td class="r">44,019.75</td><td class="r">39,402.10</td><td class="r">16,154.21</td><td class="r">16,154.21</td><td class="r">0.00</td><td class="ok">Ties</td></tr>
   </table></div>
 
+  <div class="months">
+   <div class="mcard glass"><h3>January</h3><div class="mbars" aria-hidden="true"><i style="height:94%"></i><i class="o" style="height:88%"></i></div><div class="mrow"><span>In 41,206.50</span><span>Out 38,914.22</span></div></div>
+   <div class="mcard glass"><h3>February</h3><div class="mbars" aria-hidden="true"><i style="height:84%"></i><i class="o" style="height:91%"></i></div><div class="mrow"><span>In 36,880.00</span><span>Out 40,115.87</span></div></div>
+   <div class="mcard glass"><h3>March</h3><div class="mbars" aria-hidden="true"><i style="height:100%"></i><i class="o" style="height:90%"></i></div><div class="mrow"><span>In 44,019.75</span><span>Out 39,402.10</span></div></div>
+  </div>
+
   <h3 style="margin-top:38px">2. What happened to 423 transactions</h3>
+  <div class="sbar" role="img" aria-label="Bar: 389 matched by rule, 21 checked by our reviewer, 13 sent to client questions."><i style="width:91.96%;background:var(--ink)"></i><i style="width:4.96%;background:#cfcfd6"></i><i style="width:3.08%;background:var(--orange)"></i></div>
+  <div class="sleg"><span><i style="background:var(--ink)"></i><b>389</b> matched by rule</span><span><i style="background:#cfcfd6"></i><b>21</b> checked by our reviewer</span><span><i style="background:var(--orange)"></i><b>13</b> questions for the client</span></div>
   <div class="grid">
    <div class="cell glass"><p class="big">389</p><p>Matched and categorized by rule, with high confidence. The firm's reviewer can sample these.</p></div>
    <div class="cell glass"><p class="big">21</p><p>Matched by a looser rule or lower confidence, each checked by our reviewer and marked.</p></div>
@@ -270,9 +390,10 @@ footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
  <section><div class="wrap">
   <h1 class="sm">About Ashlary</h1>
   <p class="lede">An ashlar is a stone cut precisely enough to sit against its neighbours with almost no gap. That is the standard we would hold the books to.</p>
+  <div class="wallbox glass edge" aria-label="Illustration: a wall of precisely cut stone blocks, one lifted and highlighted in orange."><svg id="wall" role="img"></svg></div>
  </div></section>
- <section style="padding-top:0"><div class="wrap founder">
-  <div class="portrait glass">Photo to come</div>
+ <section><div class="wrap founder">
+  <div class="portrait glass"><img src="jack-okeefe.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Portrait of Jack O'Keefe, founder of Ashlary, wearing glasses, a navy blazer and a white shirt."></div>
   <div class="prose">
    <h2>Jack O'Keefe</h2><p class="tag" style="margin-bottom:18px">Founder</p>
    <p>Jack has a background in reconciliation and business systems in investment management, tying out accounts and building the processes that keep the numbers right. He started Ashlary to bring that same discipline to small accounting firms.</p>
@@ -339,7 +460,7 @@ function show(){
  names.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===h));
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
- window.scrollTo(0,0);if(h==='home')requestAnimationFrame(draw);
+ window.scrollTo(0,0);if(h==='about')requestAnimationFrame(draw);
 }
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 addEventListener('hashchange',show);
@@ -362,18 +483,84 @@ function draw(){
    `<rect x="${x}" y="${yy}" width="${ww}" height="${bh}" fill="${front}"/></g>`;
    x+=w*u;});
  });
- if(hi&&W>420)out+=`<text x="${hi.x+hi.ww/2}" y="${hi.yy+bh/2+5}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${Math.max(12,u*.36)}" fill="#1a0d02">0.00</text>`;
+ if(hi&&W>420)out+=`<text x="${hi.x+hi.ww/2}" y="${hi.yy+bh/2+5}" text-anchor="middle" font-family="Geist,sans-serif" font-weight="700" font-size="${Math.max(12,u*.36)}" fill="#1a0d02">0.00</text>`;
  svg.innerHTML=out;
 }
 new ResizeObserver(draw).observe(svg);
-const T=48213.07,f=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const L=document.getElementById('l'),D=document.getElementById('d');
-function run(){const t0=performance.now(),dur=2200;
- const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(T*e*100)/100;
-  L.textContent=f(v);D.textContent=f(Math.round((T-v)*100)/100);if(p<1)requestAnimationFrame(step)};
- requestAnimationFrame(step)}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.textContent=f(T);D.textContent=f(0)}
-else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}});io.observe(D)}
+
+/* ---- reconciliation graph ---- */
+const cv=document.getElementById('graph'),g=cv.getContext('2d'),tip=document.getElementById('gtip');
+const gm=document.getElementById('gm'),gd=document.getElementById('gd'),gp=document.getElementById('gp');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const DESC=['NORTHSIDE SUPPLY CO','ACH PAYROLL','CARD PAYMENT','MOBILE DEPOSIT','HARBOR ELECTRONICS','UTILITY AUTOPAY','CHECK 2207','POS SETTLEMENT','TRANSFER TO SAVINGS','SOFTWARE SUBSCRIPTION','RENT','INSURANCE PREMIUM','FUEL','OFFICE SUPPLIES','CUSTOMER PAYMENT','BANK FEE'];
+const MON=['Jan','Feb','Mar'];
+let GW=0,GH=0,N=[],LK=[],Q=[],pairs=0,done=0,total=0,left=0,tAcc=0,tPrev=0,raf=0,vis=false,hover=null,drag=null,seed=7;
+const rng=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return false;GW=r.width;GH=r.height;cv.width=GW*d;cv.height=GH*d;g.setTransform(d,0,0,d,0,0);return true}
+function build(){
+ if(!size())return;seed=7;N=[];LK=[];Q=[];done=0;total=0;tAcc=0;
+ pairs=GW<560?20:GW<900?32:46;
+ for(let i=0;i<pairs;i++){
+  const amt=Math.round((18+Math.pow(rng(),2.2)*5200)*100)/100,ds=DESC[Math.floor(rng()*DESC.length)],dt=String(1+Math.floor(rng()*28)).padStart(2,'0')+' '+MON[Math.floor(rng()*3)],q=i%15===6;
+  for(let sd=0;sd<2;sd++){const a=rng()*6.283,rr=Math.sqrt(rng())*Math.min(GW*.2,GH*.36);
+   N.push({i:N.length,p:i,sd,amt,ds,dt,q,x:GW*(sd?.76:.24)+Math.cos(a)*rr,y:GH*.5+Math.sin(a)*rr*.9,vx:0,vy:0,r:3.2+Math.sqrt(amt)/15,m:false,ph:rng()*6.283})}
+  total+=amt;Q.push(i)}
+ for(let i=Q.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]]}
+ N.forEach(n=>{n.nb=N.filter(o=>o!==n&&o.sd===n.sd).sort((a,b)=>((a.x-n.x)**2+(a.y-n.y)**2)-((b.x-n.x)**2+(b.y-n.y)**2)).slice(0,2)});
+ left=total;read();
+ if(still){while(Q.length)match(0);for(let k=0;k<160;k++)phys(1);paint(0)}
+}
+function match(now){const p=Q.pop();if(p===undefined)return;const a=N[p*2],b=N[p*2+1];a.m=b.m=true;LK.push({a,b,t:now});done++;left=Math.max(0,Math.round((left-a.amt)*100)/100);if(!Q.length)left=0;read()}
+function read(){gm.textContent=done+' of '+pairs;gp.style.width=(pairs?done/pairs*100:0)+'%';gd.textContent=money(left);gd.classList.toggle('zero',left===0&&done>0)}
+function phys(k){
+ const cxm=GW*.5,cym=GH*.5,R=GW<560?44:62,Rm=GW<560?54:GW<900?70:92,LL=GW<560?30:46;
+ for(const n of N){
+  if(n===drag)continue;
+  const ax=n.m?cxm+(n.sd?1:-1)*GW*.03:GW*(n.sd?.78:.22),kk=n.m?.0026:.006;
+  n.vx+=(ax-n.x)*kk*k;n.vy+=(cym-n.y)*kk*1.25*k;
+ }
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;const RR=(a.m&&b.m)?Rm:R;if(d2<RR*RR&&d2>.01){const d=Math.sqrt(d2),f=(RR-d)/RR*.55*k,ux=dx/d,uy=dy/d;a.vx-=ux*f;a.vy-=uy*f;b.vx+=ux*f;b.vy+=uy*f}}
+ for(const l of LK){const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-LL)*.018*k,ux=dx/d,uy=dy/d;l.a.vx+=ux*f;l.a.vy+=uy*f;l.b.vx-=ux*f;l.b.vy-=uy*f}
+ for(const n of N){if(n===drag)continue;n.vx*=.86;n.vy*=.86;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(14,Math.min(GW-14,n.x));n.y=Math.max(44,Math.min(GH-14,n.y))}
+}
+function paint(now){
+ g.clearRect(0,0,GW,GH);
+ {const pr=done/(pairs||1),rg=g.createRadialGradient(GW*.5,GH*.5,0,GW*.5,GH*.5,Math.min(GW,GH)*.62);rg.addColorStop(0,`rgba(255,122,20,${.05+pr*.12})`);rg.addColorStop(1,'rgba(255,122,20,0)');g.fillStyle=rg;g.fillRect(0,0,GW,GH);
+  g.strokeStyle='rgba(234,88,12,.10)';g.lineWidth=1;for(let q=1;q<=3;q++){g.beginPath();g.arc(GW*.5,GH*.5,Math.min(GW,GH)*.16*q+Math.sin(now/1600+q)*3,0,6.283);g.stroke()}}
+ g.lineWidth=1;g.strokeStyle='rgba(26,26,28,.07)';g.beginPath();
+ for(const n of N){if(n.m)continue;for(const o of n.nb){if(o.m)continue;g.moveTo(n.x,n.y);g.lineTo(o.x,o.y)}}g.stroke();
+ for(const l of LK){const age=Math.min(1,(now-l.t)/1400),hot=hover&&(hover===l.a||hover===l.b);
+  g.strokeStyle=`rgba(234,88,12,${hot?1:1-age*.6})`;g.lineWidth=hot?2.6:2.2-age*.9;g.beginPath();g.moveTo(l.a.x,l.a.y);g.lineTo(l.b.x,l.b.y);g.stroke()}
+ for(const n of N){
+  const hot=hover&&(hover===n||hover.p===n.p),r=n.r*(hot?1.5:1)+(still?0:Math.sin(now/900+n.ph)*.35);
+  if(hot||(n.m&&now-((LK.find(l=>l.a===n||l.b===n)||{}).t||0)<500)){g.fillStyle='rgba(234,88,12,.18)';g.beginPath();g.arc(n.x,n.y,r+7,0,6.283);g.fill()}
+  g.beginPath();g.arc(n.x,n.y,r,0,6.283);
+  if(n.m&&n.q){g.fillStyle='#fff';g.fill();g.lineWidth=2;g.strokeStyle='#ea580c';g.stroke()}
+  else{g.fillStyle=n.m?'#ea580c':(n.sd?'#cfcfd6':'#1a1a1c');g.fill()}
+ }
+}
+function frame(t){
+ if(!vis){raf=0;return}
+ const dt=Math.min(50,t-(tPrev||t));tPrev=t;tAcc+=dt;
+ const every=Math.max(90,7000/pairs);
+ while(Q.length&&tAcc>900+every*(done+1)){match(t)}
+ phys(dt/16.7);paint(t);raf=requestAnimationFrame(frame)
+}
+function go(){if(still||raf||!vis)return;tPrev=0;raf=requestAnimationFrame(frame)}
+function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=22*22;for(const n of N){const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=n}}return{best,x,y}}
+cv.addEventListener('pointermove',e=>{const{best,x,y}=pick(e);
+ if(drag){drag.x=x;drag.y=y;drag.vx=drag.vy=0}
+ hover=drag||best;cv.style.cursor=hover?'grab':'default';
+ if(hover){tip.innerHTML='';const b=document.createElement('b');b.textContent=(hover.sd?'Ledger':'Statement')+' · '+hover.dt;tip.append(b,document.createElement('br'),hover.ds+'  '+money(hover.amt),document.createElement('br'),hover.m?(hover.q?'Matched. Question for the client':'Matched to the cent'):'Not matched yet');
+  tip.style.left=Math.max(110,Math.min(GW-110,hover.x))+'px';tip.style.top=Math.max(84,hover.y)+'px';tip.classList.add('on')}else tip.classList.remove('on');
+ if(still)paint(0)});
+cv.addEventListener('pointerleave',()=>{hover=null;tip.classList.remove('on');if(still)paint(0)});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;const{best}=pick(e);if(best){drag=best;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointerup',()=>{drag=null});
+document.getElementById('replay').addEventListener('click',()=>{build();go()});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!N.length)build();go()}}).observe(cv);
+let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cv.getBoundingClientRect().width&&Math.abs(cv.getBoundingClientRect().width-GW)>2){build();go()}},200)}).observe(cv);
 show();
 }
 </script>
