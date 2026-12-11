@@ -4,171 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashlary</title>
-<meta name="claude:search" content="A one-page website for Ashlary, a research-stage bookkeeping reconciliation and cleanup support project for small accounting firms. Visitors read what is being researched, how the planned service would work, who the founder is, and how to get in touch. Ultra modern dark design with a large drawing of precisely cut stone blocks and a live tie-out readout.">
-<meta name="description" content="Ashlary is researching how small accounting firms handle messy client books, with a view to offering reconciliation and cleanup support their accountants review and sign off.">
+<meta name="claude:search" content="The Ashlary website: a research-stage bookkeeping reconciliation and cleanup service being built for small accounting firms. Visitors read how the planned service works, the approach to security, a sample report built from made-up data, who the founder is, and how to join the pilot waitlist. Bright white and orange design with frosted glass panels, a drawing of cut stone blocks and a tie-out readout that counts to zero.">
+<meta name="description" content="Ashlary is building reconciliation and cleanup support for small accounting firms: every month tied to the statement to the cent, every job reviewed by a person. Research stage. Join the pilot waitlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: precise, quiet confidence; modern product studio, not a template.
-   IDEA: an ashlar course: machined blocks that fit with hairline joints, the way books tie out.
-   PICTURE: a large isometric wall of cut blocks; one block lifts in teal beside a live tie-out readout ending at 0.00.
-   COLOUR and TYPE: graphite ground edge to edge, bone text, one teal; Inter Tight display, Inter body, tabular figures.
-   LAYOUT: full-bleed hero (copy over a wide picture), numbered rows with hairline rules, founder block, contact band, footer. */
-:root{color-scheme:dark;--bg:#0d1012;--bg2:#13171a;--ink:#eeece8;--mute:#9aa1a6;--line:#252b2f;--teal:#3cc7b4;--teal2:#1f8f80;
- --f1:#2a3034;--f2:#1c2124;--f3:#353c41}
-:root[data-theme=light]{color-scheme:light;--bg:#f2f1ee;--bg2:#e8e6e1;--ink:#121517;--mute:#565d62;--line:#d6d3cc;--teal:#0f8a7c;--teal2:#0b6a5f;
- --f1:#d9d5cd;--f2:#c6c1b7;--f3:#ece9e3}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f2f1ee;--bg2:#e8e6e1;--ink:#121517;--mute:#565d62;--line:#d6d3cc;--teal:#0f8a7c;--teal2:#0b6a5f;--f1:#d9d5cd;--f2:#c6c1b7;--f3:#ece9e3}}
+/* BRAND: white ground, one orange, frosted glass. Tokens live here so they can be swapped in one place. */
+:root{color-scheme:light;
+ --bg:#ffffff;--bg2:#fbf8f4;--ink:#14110f;--mute:#5f5a55;--line:rgba(20,17,15,.10);
+ --orange:#ff6a00;--orange-d:#c2410c;--orange-soft:#fff1e6;
+ --glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.9);--blur:22px;--r:22px;
+ --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 60px -28px rgba(120,60,10,.28),0 2px 6px rgba(20,17,15,.04);
+ --s1:#f3efe9;--s2:#e6dfd6;--s3:#fbf9f6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
+body::before,body::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+body::before{width:min(720px,90vw);height:min(720px,90vw);right:-18vw;top:-160px;background:radial-gradient(circle,rgba(255,122,20,.38),rgba(255,170,90,.12) 55%,transparent 70%)}
+body::after{width:min(560px,80vw);height:min(560px,80vw);left:-20vw;top:780px;background:radial-gradient(circle,rgba(255,150,60,.22),transparent 68%)}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(var(--blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.4)}
+.bar{position:sticky;top:12px;z-index:5;margin:12px 0 0}
+.bar .in{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px;padding:0 10px 0 20px;border-radius:999px;position:relative}
 .mark{display:flex;align-items:center;gap:10px;font:700 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none}
 .mark svg{width:22px;height:22px}
-nav{display:flex;gap:26px}nav a{color:var(--mute);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px "Inter Tight",sans-serif;text-decoration:none;white-space:nowrap}
-.cta:hover{background:var(--teal);color:#061210}
-.cta:focus-visible,nav a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.hero{position:relative;padding:clamp(40px,6vw,88px) 0 0}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:26px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
-h1{font:600 clamp(40px,7vw,92px)/.98 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0 0 24px;max-width:12ch;text-wrap:balance}
-h1 span{color:var(--mute)}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em;margin:0 0 30px}
-.stage{position:relative;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-.fig{position:relative;min-height:clamp(300px,38vw,500px);border-right:1px solid var(--line)}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover,nav.main a[aria-current=page]{color:var(--ink)}
+nav.main a[aria-current=page]{box-shadow:0 2px 0 var(--orange)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font:600 15px "Inter Tight",sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.cta:hover{background:var(--orange);color:#1a0d02;transform:translateY(-1px)}
+.cta.ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line)}
+.cta.ghost:hover{border-color:var(--orange);color:var(--orange-d);background:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange-d);outline-offset:3px}
+.menu{display:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;height:42px;padding:0 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+.view{display:none}.view.on{display:block}
+.hero{padding:clamp(48px,7vw,104px) 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--orange-d);background:var(--orange-soft);border-radius:999px;padding:6px 14px;margin-bottom:26px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,106,0,.2)}
+h1{font:600 clamp(42px,7.2vw,96px)/.96 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0 0 24px;max-width:12ch;text-wrap:balance}
+h1 span{color:var(--orange)}
+h1.sm{font-size:clamp(36px,5.2vw,68px);max-width:16ch}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:38em;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stage{margin-top:clamp(32px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden}
+.fig{position:relative;min-height:clamp(280px,36vw,470px);border-right:1px solid var(--line)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .read{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px;font-variant-numeric:tabular-nums}
-.read .k{font-size:13px;color:var(--mute);margin-bottom:2px}
-.read .v{font:600 clamp(26px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
-.read .diff .v{color:var(--teal)}
-.read .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
-section{border-top:1px solid var(--line);padding:clamp(52px,7vw,104px) 0}
+.k{font-size:13px;color:var(--mute);margin-bottom:2px}
+.v{font:600 clamp(26px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.diff .v{color:var(--orange-d)}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+section{padding:clamp(48px,6.5vw,96px) 0}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px)}
-h2{font:600 clamp(30px,3.8vw,48px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.prose p{margin:0 0 16px;max-width:38em}.prose p.dim{color:var(--mute);font-size:15px}
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row .n{font:600 15px "Inter Tight",sans-serif;color:var(--teal);font-variant-numeric:tabular-nums}
-.row h3{font:600 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:0}
-.row p{margin:0;color:var(--mute)}
-.tag{font-size:14px;color:var(--mute);margin:14px 0 30px}
+h2{font:600 clamp(28px,3.6vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h3{font:600 20px/1.25 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+.prose p,.prose li{max-width:40em}.prose p{margin:0 0 16px}.dim{color:var(--mute)}.small{font-size:15px}
+.prose ul{padding-left:20px;margin:0 0 16px}.prose li{margin-bottom:8px}
+.tag{font-size:14px;color:var(--mute);margin:12px 0 0}
+.rows{margin-top:28px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:24px 26px;align-items:baseline;border-radius:18px}
+.row .n{font:600 15px "Inter Tight",sans-serif;color:var(--orange-d);font-variant-numeric:tabular-nums}
+.row h3{margin:0}.row p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{padding:clamp(20px,2.4vw,30px)}
+.cell p{margin:0;color:var(--mute);font-size:16px}
+.cell .big{font:600 clamp(30px,3.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.cell .big small{font:500 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.state{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.state.now{background:#e9f7ef;color:#17663a}.state.plan{background:var(--orange-soft);color:var(--orange-d)}
+.tw{overflow-x:auto;margin-top:16px;border-radius:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute);font-size:13.5px}
+td.r,th.r{text-align:right}tr:last-child td{border-bottom:0}
+td.wrapc{white-space:normal;min-width:260px}
+.ok{color:#17663a;font-weight:600}
+.label{display:inline-block;background:var(--orange-soft);color:var(--orange-d);font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:999px;margin-bottom:18px}
 .founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start}
-.portrait{aspect-ratio:4/5;max-width:300px;border-radius:18px;background:linear-gradient(160deg,var(--bg2),var(--bg));border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
-.contact{background:var(--bg2)}
-.contact .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
-.mail{font:600 clamp(22px,3.2vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--teal);text-decoration:none;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{margin:0;max-width:52em}
-@media(max-width:860px){nav{display:none}.stage{grid-template-columns:1fr}.fig{border-right:0;border-bottom:1px solid var(--line)}.sh,.founder{grid-template-columns:1fr}.row{grid-template-columns:44px minmax(0,1fr)}.row p{grid-column:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.portrait{aspect-ratio:4/5;max-width:300px;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.band .in{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,52px);background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,236,220,.75))}
+.mail{font:600 clamp(22px,3.2vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--orange-d);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);font-size:14px;margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:0 0 8px;max-width:52em}footer nav{gap:18px}
+@media(max-width:900px){
+ nav.main{display:none;position:absolute;left:0;right:0;top:70px;padding:16px 22px;flex-direction:column;gap:6px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+ nav.main.open{display:flex}.menu{display:inline-block}.bar .cta{display:none}
+ .stage{grid-template-columns:1fr}.fig{border-right:0;border-bottom:1px solid var(--line)}
+ .sh,.founder{grid-template-columns:1fr}.row{grid-template-columns:40px minmax(0,1fr);padding:20px}.row p{grid-column:2}
+ .grid,.grid.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap">
- <a class="mark" href="#top" aria-label="Ashlary home"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="9" height="7" rx="1" fill="var(--ink)"/><rect x="12" y="3" width="9" height="7" rx="1" fill="var(--teal)"/><rect x="1" y="12" width="13" height="7" rx="1" fill="var(--ink)"/><rect x="16" y="12" width="5" height="7" rx="1" fill="var(--ink)"/></svg>Ashlary</a>
- <nav><a href="#research">Research</a><a href="#how">How it would work</a><a href="#founder">Founder</a></nav>
- <a class="cta" href="#contact">Talk with us</a>
-</div></header>
+<header class="bar"><div class="wrap"><div class="in glass">
+ <a class="mark" href="#home" aria-label="Ashlary home"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="9" height="7" rx="1.5" fill="var(--ink)"/><rect x="12" y="3" width="9" height="7" rx="1.5" fill="var(--orange)"/><rect x="1" y="12" width="13" height="7" rx="1.5" fill="var(--ink)"/><rect x="16" y="12" width="5" height="7" rx="1.5" fill="var(--ink)"/></svg>Ashlary</a>
+ <nav class="main" id="nav" aria-label="Main">
+  <a href="#how">How it works</a><a href="#security">Security</a><a href="#sample">Sample report</a><a href="#about">About</a>
+ </nav>
+ <a class="cta" href="#contact">Join the pilot waitlist</a>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></div></header>
 
-<main id="top">
-<div class="hero"><div class="wrap">
- <span class="pill"><i></i>Research stage. Not yet taking clients</span>
- <h1>Books that fit. <span>To the cent.</span></h1>
- <p class="lede">Ashlary is researching how small accounting firms handle messy client books, with the aim of offering reconciliation and cleanup support that their own accountants review and sign off.</p>
- <a class="cta" href="#contact">Share 20 minutes of your view</a>
-</div>
- <div class="wrap"><div class="stage">
-  <div class="fig" aria-label="Illustration: a wall of precisely cut stone blocks, one lifted and highlighted."><svg id="wall" role="img"></svg></div>
-  <div class="read" aria-live="polite">
-   <div><div class="k">Bank statement, closing</div><div class="v" id="b">$48,213.07</div></div>
-   <div><div class="k">Ledger, reconciled</div><div class="v" id="l">$0.00</div></div>
-   <div class="diff"><div class="k">Difference</div><div class="v" id="d">$48,213.07</div></div>
-   <div class="note">Illustration with made-up figures. A month only passes when the difference is exactly zero.</div>
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+ <div class="hero"><div class="wrap">
+  <span class="pill"><i></i>Research stage. Not yet taking clients</span>
+  <h1>Books that fit. <span>To the cent.</span></h1>
+  <p class="lede">Ashlary is building reconciliation and cleanup support for small accounting firms. Software does the first pass, code proves every month against the statement, and a person reviews every job before your accountant signs off.</p>
+  <div class="btns"><a class="cta" href="#contact">Join the pilot waitlist</a><a class="cta ghost" href="#sample">See a sample report</a></div>
+  <div class="stage glass">
+   <div class="fig" aria-label="Illustration: a wall of precisely cut stone blocks, one lifted and highlighted in orange."><svg id="wall" role="img"></svg></div>
+   <div class="read" aria-live="polite">
+    <div><div class="k">Bank statement, closing</div><div class="v" id="b">$48,213.07</div></div>
+    <div><div class="k">Ledger, reconciled</div><div class="v" id="l">$0.00</div></div>
+    <div class="diff"><div class="k">Difference</div><div class="v" id="d">$48,213.07</div></div>
+    <div class="note">Illustration with made-up figures. A month only passes when the difference is exactly zero.</div>
+   </div>
   </div>
  </div></div>
+
+ <section><div class="wrap sh">
+  <h2>Cleanup is the work nobody has time for</h2>
+  <div class="prose">
+   <p>A client arrives in February with a year of unreconciled accounts. Someone senior loses days to it, the return slips, and the job is hard to price.</p>
+   <p>We are talking with firm owners about how that work goes today: what it costs, what they have tried, and what a provider would have to prove before being trusted with client files. The service is being shaped by those conversations.</p>
+  </div>
+ </div></section>
+
+ <section><div class="wrap">
+  <h2>What a finished job would hand back</h2>
+  <p class="tag">Planned deliverables. See the sample report for what they look like.</p>
+  <div class="grid">
+   <div class="cell glass"><h3>Reconciliation workpapers</h3><p>Every account, every month: statement balance, ledger balance and the difference. A month passes only at zero.</p></div>
+   <div class="cell glass"><h3>A categorized import file</h3><p>Transactions coded to your chart of accounts, ready for QuickBooks Online or Xero.</p></div>
+   <div class="cell glass"><h3>An exceptions report</h3><p>Duplicates, unmatched items, transfers with one side missing, anything outstanding too long.</p></div>
+   <div class="cell glass"><h3>Client questions</h3><p>Items only your client can explain, written so they can answer without a phone call.</p></div>
+   <div class="cell glass"><h3>A summary memo</h3><p>What was done, what was not, and what is still open, with counts and totals.</p></div>
+   <div class="cell glass"><h3>An audit trail</h3><p>Which rule matched what, and every manual change, so your reviewer can check the work.</p></div>
+  </div>
+ </div></section>
+
+ <section><div class="wrap">
+  <h2>The standard we are building to</h2>
+  <div class="grid">
+   <div class="cell glass"><p class="big">$0.00</p><p>The only difference we accept between ledger and statement. If a month will not tie, we say so. We never force it.</p></div>
+   <div class="cell glass"><p class="big">100% <small>reviewed</small></p><p>A person with a reconciliation background reviews every job before a firm sees it.</p></div>
+   <div class="cell glass"><p class="big">US <small>only</small></p><p>All work and all data stay in the United States.</p></div>
+  </div>
+  <p class="dim small" style="margin-top:18px">Where we are today: the reconciliation engine is built and tested on made-up books only. No client work has been done yet.</p>
+ </div></section>
+
+ <section><div class="wrap"><div class="band"><div class="in glass">
+  <div class="prose"><h2>Run a small firm? We would value your view.</h2><p class="dim" style="margin-top:14px">Twenty minutes on how cleanup goes at your firm, and a place on the pilot waitlist if you want one.</p></div>
+  <a class="cta" href="#contact">Get in touch</a>
+ </div></div></div></section>
 </div>
 
-<section id="research"><div class="wrap sh">
- <h2>What we're researching</h2>
- <div class="prose">
-  <p>Small firms describe tax season held up by clients whose books were never reconciled. Cleanup is slow, hard to price and hard to staff.</p>
-  <p>Before building a business around it, we're talking with firm owners about how that work goes today: what it costs, what they've tried, and what a provider would have to prove before being trusted with client files.</p>
-  <p class="dim">An ashlar is a stone cut precisely enough to sit against its neighbours with almost no gap. That's the standard we'd hold the books to.</p>
- </div>
-</div></section>
+<!-- HOW -->
+<div class="view" id="v-how">
+ <section><div class="wrap">
+  <span class="label">Planned, and being shaped by conversations with firms</span>
+  <h1 class="sm">How it works</h1>
+  <p class="lede">Software produces, code verifies, a person signs off. Then your accountant reviews it like any other staff work.</p>
+  <div class="rows">
+   <div class="row glass"><span class="n">01</span><h3>We agree the job</h3><p>Which client, which accounts, which months. A short agreement with the security terms the Safeguards Rule expects you to have with a provider.</p></div>
+   <div class="row glass"><span class="n">02</span><h3>You send the files</h3><p>Statements, the ledger export and your chart of accounts, through a secure upload link made for your firm. Never by email attachment.</p></div>
+   <div class="row glass"><span class="n">03</span><h3>Software matches</h3><p>The engine normalizes the data, removes duplicates and matches ledger to statement. AI suggests categories. Account numbers and other identifiers are masked before any AI step.</p></div>
+   <div class="row glass"><span class="n">04</span><h3>Code proves it</h3><p>For every account and month, opening balance plus activity must equal the statement's closing balance to the cent. That check is arithmetic, not AI.</p></div>
+   <div class="row glass"><span class="n">05</span><h3>A person reviews</h3><p>Every loose match, every low-confidence category, every large or unusual item. Loans, owner draws, payroll and sales tax are always reviewed by hand.</p></div>
+   <div class="row glass"><span class="n">06</span><h3>You get the package</h3><p>Workpapers, import file, exceptions, client questions and a memo, through a secure link. We are aiming for five business days from complete files.</p></div>
+   <div class="row glass"><span class="n">07</span><h3>Your accountant signs off</h3><p>Your reviewer accepts the work or sends it back with reasons. Nothing reaches your client's books without your review.</p></div>
+  </div>
+ </div></section>
+ <section><div class="wrap sh">
+  <h2>What we will not do</h2>
+  <div class="prose">
+   <ul><li>Tax preparation or tax advice.</li><li>Audit, review, compilation or any assurance.</li><li>Payroll, sales tax filings, bill pay or moving money.</li><li>Contact your clients, or sell bookkeeping to them directly.</li></ul>
+   <p class="dim small">Ashlary is not a CPA firm. Your firm stays responsible for what it delivers to its clients.</p>
+  </div>
+ </div></section>
+</div>
 
-<section id="how"><div class="wrap">
- <h2>How the service would work</h2>
- <p class="tag">Planned, and being shaped by these conversations.</p>
- <div class="rows">
-  <div class="row"><span class="n">01</span><h3>You send the files</h3><p>Bank and card statements plus the ledger export for one client, through a secure channel. Work and data stay in the US.</p></div>
-  <div class="row"><span class="n">02</span><h3>Software matches. Code proves it.</h3><p>AI suggests categories. Code checks that every month ties to the statement to the cent. Anything uncertain becomes a question for you, never a guess.</p></div>
-  <div class="row"><span class="n">03</span><h3>A person reviews every job</h3><p>Each job is reviewed before it leaves, with an exceptions report and a list of questions for your client.</p></div>
-  <div class="row"><span class="n">04</span><h3>Your accountant signs off</h3><p>Your firm reviews the work and keeps the client relationship. Nothing is posted to a client's books without your review.</p></div>
- </div>
-</div></section>
+<!-- SECURITY -->
+<div class="view" id="v-security">
+ <section><div class="wrap">
+  <h1 class="sm">Our approach to security</h1>
+  <p class="lede">Firms are required to vet anyone who touches client data. So this page separates what is true today from what will be in place before we accept a single client file.</p>
 
-<section id="founder"><div class="wrap founder">
- <div class="portrait">Photo to come</div>
- <div class="prose">
-  <h2>Jack O'Keefe</h2>
-  <p class="tag" style="margin-top:8px">Founder</p>
-  <p>Jack has a background in reconciliation and business systems in investment management, tying out accounts and building the processes that keep the numbers right. He started Ashlary to bring that same discipline to small accounting firms.</p>
- </div>
-</div></section>
+  <h2 style="margin-top:44px">True today</h2>
+  <div class="grid two">
+   <div class="cell glass"><span class="state now">In place</span><h3>We hold no client data</h3><p>None. Everything built so far has been tested on made-up books.</p></div>
+   <div class="cell glass"><span class="state now">In place</span><h3>Two-step sign-in everywhere</h3><p>Every account the business uses requires a second step to sign in.</p></div>
+   <div class="cell glass"><span class="state now">In place</span><h3>Encrypted work device</h3><p>The device used for the work is encrypted, locks itself when idle, and runs current anti-malware, firewall and updates.</p></div>
+   <div class="cell glass"><span class="state now">In place</span><h3>A written security plan, in draft</h3><p>Organized around the nine elements of the FTC Safeguards Rule. It will be reviewed by a lawyer before it is relied on.</p></div>
+  </div>
 
-<section id="contact" class="contact"><div class="wrap">
- <div class="prose">
-  <h2>Run a small firm? Let's talk.</h2>
-  <p style="margin-top:14px;color:var(--mute)">20 minutes of your honest view on cleanup work. We're not selling anything yet.</p>
- </div>
- <a class="mail" href="mailto:AshlaryTeam@outlook.com">AshlaryTeam@outlook.com</a>
-</div></section>
+  <h2 style="margin-top:52px">Before any client file</h2>
+  <div class="grid two">
+   <div class="cell glass"><span class="state plan">Planned</span><h3>United States only</h3><p>All processing and storage in the US, by US-based people, including the AI step.</p></div>
+   <div class="cell glass"><span class="state plan">Planned</span><h3>AI under commercial terms</h3><p>The AI step will run through a commercial service whose terms prohibit training on your data. It sees dates, amounts and descriptions, with account numbers and identifiers masked first.</p></div>
+   <div class="cell glass"><span class="state plan">Planned</span><h3>Secure transfer, short retention</h3><p>Files arrive and leave through an encrypted link made for your firm. Source files are deleted on a short, stated schedule after you accept the work.</p></div>
+   <div class="cell glass"><span class="state plan">Planned</span><h3>A signed agreement with security terms</h3><p>Including prompt notice to your firm if anything ever goes wrong with your data.</p></div>
+  </div>
+ </div></section>
+ <section><div class="wrap sh">
+  <h2>What we do not have</h2>
+  <div class="prose">
+   <p>Ashlary is at research stage. It is not yet a registered business, it carries no insurance yet, and it has no SOC 2 report. We will not imply otherwise, and none of that will be skipped before real work begins.</p>
+   <p class="dim small">Please do not send us client files or client details. We are not taking them yet.</p>
+  </div>
+ </div></section>
+</div>
+
+<!-- SAMPLE -->
+<div class="view" id="v-sample">
+ <section><div class="wrap">
+  <span class="label">Illustration built from made-up data. No real business, bank or person.</span>
+  <h1 class="sm">Sample report</h1>
+  <p class="lede">A shortened example of what a firm's reviewer would receive for one account over three months.</p>
+
+  <h3 style="margin-top:34px">1. Tie-out: operating checking account</h3>
+  <div class="tw glass"><table>
+   <tr><th>Month</th><th class="r">Opening</th><th class="r">Deposits</th><th class="r">Withdrawals</th><th class="r">Ledger closing</th><th class="r">Statement closing</th><th class="r">Difference</th><th>Result</th></tr>
+   <tr><td>January</td><td class="r">12,480.15</td><td class="r">41,206.50</td><td class="r">38,914.22</td><td class="r">14,772.43</td><td class="r">14,772.43</td><td class="r">0.00</td><td class="ok">Ties</td></tr>
+   <tr><td>February</td><td class="r">14,772.43</td><td class="r">36,880.00</td><td class="r">40,115.87</td><td class="r">11,536.56</td><td class="r">11,536.56</td><td class="r">0.00</td><td class="ok">Ties</td></tr>
+   <tr><td>March</td><td class="r">11,536.56</td><td class="r">44,019.75</td><td class="r">39,402.10</td><td class="r">16,154.21</td><td class="r">16,154.21</td><td class="r">0.00</td><td class="ok">Ties</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:38px">2. What happened to 423 transactions</h3>
+  <div class="grid">
+   <div class="cell glass"><p class="big">389</p><p>Matched and categorized by rule, with high confidence. The firm's reviewer can sample these.</p></div>
+   <div class="cell glass"><p class="big">21</p><p>Matched by a looser rule or lower confidence, each checked by our reviewer and marked.</p></div>
+   <div class="cell glass"><p class="big">13</p><p>Sent to client questions and held in suspense. Total $6,842.19.</p></div>
+  </div>
+
+  <h3 style="margin-top:38px">3. Exceptions</h3>
+  <div class="tw glass"><table>
+   <tr><th>Date</th><th>Description</th><th class="r">Amount</th><th>Finding</th><th>What was done</th></tr>
+   <tr><td>14 Jan</td><td>NORTHSIDE SUPPLY CO</td><td class="r">1,284.00</td><td class="wrapc">Entered twice in the ledger, once on the statement</td><td class="wrapc">Duplicate removed and listed here</td></tr>
+   <tr><td>03 Feb</td><td>TRANSFER TO SAVINGS</td><td class="r">5,000.00</td><td class="wrapc">Savings account not in scope, so only one side is visible</td><td class="wrapc">Coded to transfers and flagged for the reviewer</td></tr>
+   <tr><td>19 Feb</td><td>CHECK 2207</td><td class="r">640.00</td><td class="wrapc">In the ledger, not cleared by 31 March</td><td class="wrapc">Listed as outstanding, 40 days</td></tr>
+   <tr><td>27 Mar</td><td>POS REFUND 4471</td><td class="r">212.35</td><td class="wrapc">Refund with no matching original charge in the period</td><td class="wrapc">Sent to client questions</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:38px">4. Questions for the client</h3>
+  <div class="tw glass"><table>
+   <tr><th>#</th><th>Date</th><th class="r">Amount</th><th>Question</th></tr>
+   <tr><td>1</td><td>09 Jan</td><td class="r">2,500.00</td><td class="wrapc">A deposit described as "MOBILE DEPOSIT". Was this a customer payment, a loan, or money you put into the business?</td></tr>
+   <tr><td>2</td><td>22 Feb</td><td class="r">1,180.44</td><td class="wrapc">A card payment to "HARBOR ELECTRONICS". Was this equipment for the business or a personal purchase?</td></tr>
+   <tr><td>3</td><td>27 Mar</td><td class="r">212.35</td><td class="wrapc">A refund from a point-of-sale system. Which sale does it relate to?</td></tr>
+   <tr><td colspan="4" class="dim">Ten more questions would follow in a full report.</td></tr>
+  </table></div>
+  <p class="dim small" style="margin-top:22px">A full package would also include the import file, the reviewer's sign-off record and the audit log.</p>
+ </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about">
+ <section><div class="wrap">
+  <h1 class="sm">About Ashlary</h1>
+  <p class="lede">An ashlar is a stone cut precisely enough to sit against its neighbours with almost no gap. That is the standard we would hold the books to.</p>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap founder">
+  <div class="portrait glass">Photo to come</div>
+  <div class="prose">
+   <h2>Jack O'Keefe</h2><p class="tag" style="margin-bottom:18px">Founder</p>
+   <p>Jack has a background in reconciliation and business systems in investment management, tying out accounts and building the processes that keep the numbers right. He started Ashlary to bring that same discipline to small accounting firms.</p>
+  </div>
+ </div></section>
+ <section><div class="wrap sh">
+  <h2>How we intend to work</h2>
+  <div class="prose"><ul>
+   <li><b>Prove it.</b> A month ties to the cent or it is reported as failing.</li>
+   <li><b>Say what is true.</b> No certifications we do not hold, no client counts we do not have.</li>
+   <li><b>Serve small firms, many of them.</b> Firms of 3 to 30 people, starting in Massachusetts.</li>
+   <li><b>Stay in our lane.</b> Bookkeeping support for accounting firms. No tax, no assurance.</li>
+  </ul></div>
+ </div></section>
+ <section><div class="wrap sh">
+  <h2>Where we are</h2>
+  <div class="prose">
+   <p>Ashlary is a research-stage project based in Boston. The reconciliation engine exists and has been tested on made-up books. We are interviewing firm owners now and will decide in early January whether to form the company and take the first pilot jobs.</p>
+  </div>
+ </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact">
+ <section><div class="wrap">
+  <h1 class="sm">Join the pilot waitlist</h1>
+  <p class="lede">Tell us a little about your firm and how cleanup work goes today. If we go ahead, waitlisted firms hear first. We are not selling anything yet.</p>
+  <a class="mail" href="mailto:AshlaryTeam@outlook.com?subject=Pilot%20waitlist">AshlaryTeam@outlook.com</a>
+  <div class="grid" style="margin-top:36px">
+   <div class="cell glass"><h3>Helpful to include</h3><p>Your firm's size, roughly how many clients arrive behind each year, and the software they use.</p></div>
+   <div class="cell glass"><h3>Please do not send</h3><p>Any client files or client details. We are not taking them yet.</p></div>
+   <div class="cell glass"><h3>You will hear back</h3><p>Within one business day, from Jack.</p></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- PRIVACY -->
+<div class="view" id="v-privacy">
+ <section><div class="wrap prose">
+  <h1 class="sm">Privacy</h1>
+  <p class="lede">Short, because we collect very little.</p>
+  <p>This site sets no cookies and runs no analytics or advertising trackers. Like any website, the company that hosts it keeps standard server logs.</p>
+  <p>If you email us, we use what you send only to reply and to keep a record of the conversation. We do not sell or share it.</p>
+  <p>If we wrote to your firm first, we found your firm's published contact details in public licensing records or on your own website. Reply "no thanks" and we will not write again.</p>
+  <p>To ask what we hold about you, or to have it deleted, write to AshlaryTeam@outlook.com.</p>
+ </div></section>
+</div>
 </main>
 
 <footer><div class="wrap">
- <p>Ashlary is a research project and not yet a registered business. It is not a CPA firm and does not provide tax, audit, legal or investment advice.</p>
- <p>&copy; 2026 Jack O'Keefe</p>
+ <div>
+  <p>Ashlary is a research-stage project and not yet a registered business. It is not a CPA firm and does not provide tax, audit, legal or investment advice.</p>
+  <p>&copy; 2026 Jack O'Keefe</p>
+ </div>
+ <nav aria-label="Footer"><a href="#contact">Contact</a><a href="#privacy">Privacy</a></nav>
 </div></footer>
 
 <script>
 {
+const names=['home','how','security','sample','about','contact','privacy'];
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+function show(){
+ let h=location.hash.replace('#','');if(!names.includes(h))h='home';
+ names.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===h));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);if(h==='home')requestAnimationFrame(draw);
+}
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+addEventListener('hashchange',show);
+
 const svg=document.getElementById('wall');
 const rows=[[3,2,4,2,3],[2,4,3,3],[4,2,2,3,3],[3,3,4,2]];
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function draw(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const u=Math.min(W/15.5,H/9.2),bh=u*1.25,dx=u*.55,dy=u*.38,gap=Math.max(2,u*.06);
+ const u=Math.min(W/15.5,H/9.2),bh=u*1.25,dx=u*.55,dy=u*.38,gap=Math.max(2,u*.07);
  const ox=(W-14*u)/2,oy=(H-(rows.length*(bh+gap)))/2+dy;
  let out='',hi=null;
  rows.forEach((r,i)=>{let x=ox+(i%2?u*.5:0);const y=oy+i*(bh+gap);
   r.forEach((w,k)=>{const ww=w*u-gap;const lift=(i===1&&k===1);const yy=y-(lift?u*.5:0);
-   const front=lift?css('--teal2'):((i+k)%2?css('--f1'):css('--f2'));
-   const top=lift?css('--teal'):css('--f3');
+   const front=lift?css('--orange'):((i+k)%2?css('--s1'):css('--s2'));
+   const top=lift?'#ff9a4d':css('--s3');const side=lift?css('--orange-d'):'#d8cfc3';
    if(lift)hi={x,yy,ww};
-   out+=`<g${lift?' class="lift"':''}><polygon points="${x},${yy} ${x+dx},${yy-dy} ${x+ww+dx},${yy-dy} ${x+ww},${yy}" fill="${top}"/>`+
-   `<polygon points="${x+ww},${yy} ${x+ww+dx},${yy-dy} ${x+ww+dx},${yy+bh-dy} ${x+ww},${yy+bh}" fill="${front}" opacity=".7"/>`+
+   out+=`<g><polygon points="${x},${yy} ${x+dx},${yy-dy} ${x+ww+dx},${yy-dy} ${x+ww},${yy}" fill="${top}"/>`+
+   `<polygon points="${x+ww},${yy} ${x+ww+dx},${yy-dy} ${x+ww+dx},${yy+bh-dy} ${x+ww},${yy+bh}" fill="${side}"/>`+
    `<rect x="${x}" y="${yy}" width="${ww}" height="${bh}" fill="${front}"/></g>`;
    x+=w*u;});
  });
- if(hi&&W>420)out+=`<text x="${hi.x+hi.ww/2}" y="${hi.yy+bh/2+5}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="${Math.max(12,u*.34)}" fill="#061210">0.00</text>`;
+ if(hi&&W>420)out+=`<text x="${hi.x+hi.ww/2}" y="${hi.yy+bh/2+5}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${Math.max(12,u*.36)}" fill="#1a0d02">0.00</text>`;
  svg.innerHTML=out;
 }
-const ro=new ResizeObserver(draw);ro.observe(svg);
-matchMedia('(prefers-color-scheme: light)').addEventListener('change',draw);
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(draw).observe(svg);
 const T=48213.07,f=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const L=document.getElementById('l'),D=document.getElementById('d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function run(){const t0=performance.now(),dur=2200;
  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(T*e*100)/100;
   L.textContent=f(v);D.textContent=f(Math.round((T-v)*100)/100);if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step)}
-if(still){L.textContent=f(T);D.textContent=f(0)}else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}});io.observe(D)}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){L.textContent=f(T);D.textContent=f(0)}
+else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();io.disconnect()}});io.observe(D)}
+show();
 }
 </script>
 </body>
