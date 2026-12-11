@@ -85,7 +85,7 @@ td.wrapc{white-space:normal;min-width:260px}
 .ok{color:#17663a;font-weight:600}
 .label{display:inline-block;background:var(--orange-soft);color:var(--orange-d);font-size:13.5px;font-weight:500;padding:5px 12px;border-radius:999px;margin-bottom:18px}
 .founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start}
-.portrait{aspect-ratio:4/5;max-width:300px;padding:8px;overflow:hidden}.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px}
+.portrait{aspect-ratio:1;max-width:220px;display:grid;place-items:center}.portrait span{font:600 64px/1 var(--font);letter-spacing:-.04em;background:linear-gradient(135deg,#ff6a13,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .band .in{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,52px);background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,236,220,.75))}
 .mail{font:600 clamp(22px,3.2vw,40px)/1.1 var(--font);letter-spacing:-.02em;color:var(--orange-d);text-decoration:none;overflow-wrap:anywhere}
 .mail:hover{color:var(--orange)}
@@ -393,7 +393,7 @@ body::before{animation:drift 18s ease-in-out infinite}
   <div class="wallbox glass edge" aria-label="Illustration: a wall of precisely cut stone blocks, one lifted and highlighted in orange."><svg id="wall" role="img"></svg></div>
  </div></section>
  <section><div class="wrap founder">
-  <div class="portrait glass"><img src="jack-okeefe.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Portrait of Jack O'Keefe, founder of Ashlary, wearing glasses, a navy blazer and a white shirt."></div>
+  <div class="portrait glass" role="img" aria-label="Monogram: J O"><span>JO</span></div>
   <div class="prose">
    <h2>Jack O'Keefe</h2><p class="tag" style="margin-bottom:18px">Founder</p>
    <p>Jack has a background in reconciliation and business systems in investment management, tying out accounts and building the processes that keep the numbers right. He started Ashlary to bring that same discipline to small accounting firms.</p>
