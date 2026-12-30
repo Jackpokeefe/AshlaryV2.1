@@ -1,0 +1,130 @@
+[
+  {
+    "text": "{Drink}. The wheel has never liked you.",
+    "weight": 2
+  },
+  {
+    "text": "You're untouchable. Sit back and watch everyone else {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "{Give} to whoever laughed loudest when the wheel picked you.",
+    "weight": 2
+  },
+  {
+    "text": "{Drink}, then {give}. The wheel is generous and cruel in equal parts.",
+    "weight": 2
+  },
+  {
+    "text": "Ask-hole mode: talk only in questions until your next drink. Slip up: {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "Jackpot. {Give}, and announce each victim by name like a game show host.",
+    "weight": 3
+  },
+  {
+    "text": "{Drink} with your non-dominant hand while staring down the person opposite you.",
+    "weight": 1
+  },
+  {
+    "text": "Diplomatic immunity. The next time a card tells you to drink, you don't. Be a dick about it.",
+    "weight": 1
+  },
+  {
+    "text": "Everyone except you: {drink}. You did nothing to earn this and you know it.",
+    "weight": 2
+  },
+  {
+    "text": "Tragic. {Drink}, then say \"thank you, wheel\" like you mean it.",
+    "weight": 3
+  },
+  {
+    "text": "Narrate everything you do like a nature documentary until your next turn. Break character: {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "{Give} to the person on your left. They know what they did.",
+    "weight": 2
+  },
+  {
+    "text": "Nothing happens. Enjoy the most boring moment of your night.",
+    "weight": 1
+  },
+  {
+    "text": "You can't say \"I\", \"me\" or \"my\" until your next drink. Slip up: {drink}.",
+    "weight": 2
+  },
+  {
+    "text": "{Drink}, then confess the last thing you had delivered. No lying.",
+    "weight": 1
+  },
+  {
+    "text": "Hold your drink in the air like a trophy until somebody else drinks. Arm drops early: {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "The wheel crowns you. Everyone must toast you and say \"your majesty\". Anyone who refuses has to {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "{Drink} while everyone gives you a slow, disappointed clap.",
+    "weight": 2
+  },
+  {
+    "text": "Pick two people. They each {drink} while you watch like a landlord.",
+    "weight": 2
+  },
+  {
+    "text": "Bad spin. {Drink}, and the person on your right has to {drink} too, for sitting near you.",
+    "weight": 2
+  },
+  {
+    "text": "End every sentence with \"allegedly\" until your next drink. Forget once: {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "{Give} to the person you'd trust least with your unlocked phone.",
+    "weight": 2
+  },
+  {
+    "text": "Read your daily screen time out loud. Over five hours: {drink}. Under five: {give}.",
+    "weight": 2
+  },
+  {
+    "text": "Show the group the most recent photo in your camera roll. Refuse: {drink}.",
+    "weight": 2
+  },
+  {
+    "text": "You're cursed. {Drink} now, and again the next time anybody says your name.",
+    "weight": 2
+  },
+  {
+    "text": "The wheel has seen your search history. {Drink}, and don't make eye contact with anyone.",
+    "weight": 3
+  },
+  {
+    "text": "Read your last sent text aloud in a movie-trailer voice. Refuse: {drink}.",
+    "weight": 2
+  },
+  {
+    "text": "Whoever has the lowest phone battery is dragged down with you. You both {drink}.",
+    "weight": 2
+  },
+  {
+    "text": "The wheel giveth. {Give}. No arguing, the wheel is law.",
+    "weight": 3
+  },
+  {
+    "text": "Rock bottom. {Drink}, then look each player in the eye and say \"I deserve this.\"",
+    "weight": 3
+  },
+  {
+    "text": "Keep one hand flat on top of your head until your next drink. Take it off early: {drink}.",
+    "weight": 1
+  },
+  {
+    "text": "You're safe, and you get a minion: pick someone who has to {drink} in your honor.",
+    "weight": 2
+  }
+]
