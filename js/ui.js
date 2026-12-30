@@ -49,8 +49,6 @@ document.addEventListener('keydown', (e) => {
 // view: { type, label, html | node, foot, note, buttons: [{label, act, kind}], row, onTap, hint }
 // chrome: { badge, onPause, level: {value, onChange} }
 // view.bare: no card, content sits straight on the table (welcome and end screens).
-// view.flat: the card is not tilted (cards with a form on them).
-let lean = 1;
 export function showCard(view, chrome = {}) {
   const app = document.getElementById('app');
   app.className = `card t-${view.type}${view.onTap ? ' tappable' : ''}${view.bare ? ' bare' : ''}`;
@@ -73,13 +71,17 @@ export function showCard(view, chrome = {}) {
   const foot = view.foot && h('div', { class: 'foot', html: view.foot });
   const note = view.note && h('div', { class: 'note', html: view.note });
 
+  // The poster: a slanted black band holding the card's name in giant letters, the card's colour below.
+  // Bare screens (welcome, end) put their logo in the band instead.
+  const label = String(view.label || '');
+  const title = view.bare ? content.shift()
+    : label && h('div', { class: `title${label.length > 12 ? ' long' : label.length > 7 ? ' mid' : ''}` }, h('span', { class: 'sticker' }, label));
+  const band = h('div', { class: 'band' }, h('div', { class: 'band-in' }, header, title));
+
   const main = h('main');
   if (view.bare) main.append(...content);
   else {
-    lean = -lean; // each card lands leaning the other way, like a dealt hand
-    const tilt = view.flat ? 0 : lean * (0.5 + Math.random() * 0.9);
-    main.append(h('div', { class: 'paper', style: `--tilt:${tilt.toFixed(2)}deg` },
-      view.label && h('span', { class: 'sticker' }, view.label),
+    main.append(h('div', { class: 'paper' },
       h('div', { class: 'paper-body' }, content),
       (foot || note) && h('div', { class: 'rules' }, foot, note)));
   }
@@ -91,7 +93,7 @@ export function showCard(view, chrome = {}) {
     view.hint && h('div', { class: 'hint' }, view.hint),
     chrome.level && levelBar(chrome.level.value, chrome.level.onChange));
 
-  app.replaceChildren(header, main, footer);
+  app.replaceChildren(band, main, footer);
   window.scrollTo(0, 0);
   return { buttons };
 }
